@@ -257,8 +257,8 @@ def _deviation(data):
         For each epoch, the mean deviation of the channels.
 
     """
-    ch_mean = np.mean(data, axis=2)
-    return ch_mean - np.mean(ch_mean, axis=0)
+    ch_means = np.mean(data, axis=(0, 2), keepdims=True)
+    return np.abs(np.mean(data - ch_means, axis=2))
 
 
 def find_bad_epochs(
